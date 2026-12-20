@@ -59,16 +59,32 @@
       height: auto;
     }
 
-    .decor-top-arch {
-      top: 0;
+    .decor-top-arch { top: 0; left: 0; width: 100%; display: block; }
+
+    /* Side botanical stems */
+    .side-floral {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      height: auto;
+      z-index: 4;
+    }
+    .side-pink-spikes-right { top: 690px; right: -16px; width: 108px; }
+    .side-pink-blossoms-left { top: 840px; left: -16px; width: 100px; }
+    .side-yellow-sprigs-right { top: 1120px; right: -14px; width: 104px; }
+    .side-pink-ginger-left { top: 1260px; left: -16px; width: 108px; }
+
+    .footer-flowers-img {
+      position: absolute;
+      bottom: 0;
       left: 0;
       width: 100%;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
       display: block;
     }
-
-    .decor-side-right { top: 760px; right: -8px; width: 96px; }
-    .decor-side-left { top: 960px; left: -8px; width: 96px; }
-    .decor-footer { bottom: 0; left: 0; width: 100%; }
 
     .hero-section {
       padding-top: 155px;
@@ -131,9 +147,7 @@
     }
 
     /* Ceremony Info + Gold Corner Frame */
-    .ceremony-section {
-      padding-top: 28px;
-    }
+    .ceremony-section { padding-top: 28px; }
 
     .ceremony-frame-wrap {
       position: relative;
@@ -153,10 +167,7 @@
       z-index: 1;
     }
 
-    .ceremony-content {
-      position: relative;
-      z-index: 2;
-    }
+    .ceremony-content { position: relative; z-index: 2; }
 
     .section-title {
       font-family: 'Cinzel', serif;
@@ -192,7 +203,13 @@
     .couple-display-name { font-size: 2rem; color: var(--maroon); font-weight: 500; line-height: 1.1; }
     .couple-role { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--text); margin-top: 4px; }
     .couple-amp-lg { font-family: 'Pinyon Script', cursive; font-size: 2.2rem; color: var(--gold); margin: 8px 0; display: block; }
-    .gold-flourish { width: 190px; margin: 24px auto 6px; display: block; }
+
+    .gold-divider-img {
+      width: min(260px, 85%);
+      height: auto;
+      margin: 24px auto 6px;
+      display: block;
+    }
 
     .carousel-wrap {
       position: relative;
@@ -250,18 +267,32 @@
     .date-bar { width: 2px; height: 44px; background: var(--maroon); }
     .date-month-year { text-align: left; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; line-height: 1.45; color: var(--maroon); }
 
+    /* Calendar with gold-frame-only image overlay */
     .calendar-frame {
-      max-width: 340px;
+      position: relative;
+      max-width: 356px;
       margin: 0 auto 20px;
-      padding: 24px 18px;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      background: rgba(255, 252, 246, 0.72);
-      box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--gold-light);
+      padding: 36px 26px 34px;
     }
 
-    .calendar-frame h3 { font-size: 1.25rem; color: var(--maroon); margin-bottom: 14px; font-weight: 600; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 2px; font-size: 0.82rem; color: var(--text); }
+    .calendar-frame-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .calendar-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .calendar-frame h3 { font-size: 1.25rem; color: var(--maroon); margin-bottom: 12px; font-weight: 600; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px 2px; font-size: 0.82rem; color: var(--text); }
     .cal-head { font-weight: 600; color: var(--maroon); font-size: 0.72rem; padding-bottom: 4px; }
     .cal-cell { height: 26px; display: flex; align-items: center; justify-content: center; position: relative; }
     .cal-cell.wedding-day { color: #fff; font-weight: 700; }
@@ -292,15 +323,21 @@
     .gb-entry strong { display: block; font-size: 0.98rem; color: var(--maroon); }
     .gb-entry p { font-size: 0.94rem; color: var(--text); margin-top: 2px; }
 
-    .footer-note { position: relative; z-index: 3; padding: 24px 24px 120px; text-align: center; font-size: 0.88rem; color: var(--text); font-style: italic; }
+    .footer-note { position: relative; z-index: 3; padding: 24px 24px 160px; text-align: center; font-size: 0.88rem; color: var(--text); font-style: italic; }
   </style>
 </head>
 <body>
   <main class="invitation-shell">
     <img src="./wedding.hero/garland-arch.png.png" alt="" class="decor decor-top-arch" onerror="this.style.display='none'" />
-    <img src="./wedding.hero/side-right.png" alt="" class="decor decor-side-right" onerror="this.style.display='none'" />
-    <img src="./wedding.hero/side-left.png" alt="" class="decor decor-side-left" onerror="this.style.display='none'" />
-    <img src="./wedding.hero/footer-florals.png" alt="" class="decor decor-footer" onerror="this.style.display='none'" />
+
+    <!-- Side Floral Stems -->
+    <img src="./wedding.hero/flower-pink-spikes-hd.png" alt="" class="side-floral side-pink-spikes-right" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/flower-pink-blossoms-hd.png" alt="" class="side-floral side-pink-blossoms-left" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/flower-yellow-sprigs-hd.png" alt="" class="side-floral side-yellow-sprigs-right" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/flower-pink-ginger-hd.png" alt="" class="side-floral side-pink-ginger-left" onerror="this.style.display='none'" />
+
+    <!-- Footer Florals -->
+    <img src="./wedding.hero/footer-flowers-hd.png" alt="" class="footer-flowers-img" onerror="this.style.display='none'" />
 
     <section class="section hero-section">
       <div class="save-tag">SAVE THE DATE</div>
@@ -342,10 +379,12 @@
           <span class="couple-amp-lg">&amp;</span>
           <div class="couple-display-name">Bhairav Singh</div>
           <div class="couple-role">GROOM</div>
-          <svg class="gold-flourish" viewBox="0 0 220 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 10H88M132 10H215" stroke="#D7BC82" stroke-width="1"/>
-            <circle cx="110" cy="10" r="3" fill="#C69A4B"/>
-          </svg>
+          <img
+            src="./wedding.hero/gold-divider-hd.png"
+            alt=""
+            class="gold-divider-img"
+            onerror="this.style.display='none'"
+          />
         </div>
       </div>
     </section>
@@ -370,10 +409,25 @@
         <div class="date-month-year"><div id="date-month">JANUARY</div><div id="date-year">2027</div></div>
       </div>
       <div class="calendar-frame">
-        <h3 id="cal-title">January 2027</h3>
-        <div class="cal-grid" id="cal-grid"></div>
+        <img
+          src="./wedding.hero/calendar-gold-frame-only-hd.png"
+          alt=""
+          class="calendar-frame-art"
+          onerror="this.style.display='none'"
+        />
+        <div class="calendar-inner">
+          <h3 id="cal-title">January 2027</h3>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
       </div>
       <button class="cal-link" id="add-cal-btn">Add to Calendar</button>
+      <img
+        src="./wedding.hero/gold-divider-hd.png"
+        alt=""
+        class="gold-divider-img"
+        style="margin-top:34px;"
+        onerror="this.style.display='none'"
+      />
     </section>
 
     <section class="section">
