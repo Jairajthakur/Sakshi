@@ -38,27 +38,49 @@
       min-height: 100vh;
     }
 
-    .section { position: relative; padding: 42px 24px; text-align: center; }
+    .section { position: relative; padding: 42px 24px; text-align: center; z-index: 3; }
 
-    .hero-top-arch {
-      padding-top: 16px;
-      padding-bottom: 8px;
-      background: radial-gradient(circle at 50% 0%, rgba(198, 154, 75, 0.14), transparent 62%);
+    /* Decorative overlay layers */
+    .decor {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
     }
 
-    .arch-svg { width: 100%; height: auto; display: block; }
+    .decor-top-arch {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 104%;
+      max-width: none;
+      height: auto;
+      display: block;
+    }
+
+    .decor-floral-left { top: 430px; left: -14px; width: 170px; }
+    .decor-floral-right { top: 440px; right: -14px; width: 175px; }
+    .decor-side-right { top: 730px; right: -12px; width: 110px; }
+    .decor-side-left { top: 920px; left: -12px; width: 105px; }
+    .decor-footer { bottom: 0; left: 0; width: 100%; }
+
+    /* Hero section sits below the hanging bells */
+    .hero-section {
+      padding-top: 165px;
+      padding-bottom: 18px;
+    }
 
     .save-tag {
       font-family: 'Cinzel', serif;
       font-size: 0.72rem;
       letter-spacing: 0.22em;
       color: var(--text);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-names {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.55rem, 6vw, 2.05rem);
+      font-size: clamp(1.5rem, 5.8vw, 2rem);
       font-weight: 500;
       letter-spacing: 0.08em;
       color: var(--maroon);
@@ -76,7 +98,7 @@
     .hero-hands-slot {
       width: 100%;
       min-height: 165px;
-      margin: 16px auto 0;
+      margin: 18px auto 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -228,26 +250,22 @@
     .gb-entry strong { display: block; font-size: 0.98rem; color: var(--maroon); }
     .gb-entry p { font-size: 0.94rem; color: var(--text); margin-top: 2px; }
 
-    .footer-note { padding: 24px 24px 42px; text-align: center; font-size: 0.88rem; color: var(--text); font-style: italic; }
+    .footer-note { position: relative; z-index: 3; padding: 24px 24px 120px; text-align: center; font-size: 0.88rem; color: var(--text); font-style: italic; }
   </style>
 </head>
 <body>
   <main class="invitation-shell">
-    <section class="section hero-top-arch">
-      <svg class="arch-svg" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 118V54C10 24 44 10 120 10H168C192 10 202 4 210 2C218 4 228 10 252 10H300C376 10 410 24 410 54V118" stroke="#D2B06E" stroke-width="1.5"/>
-        <g stroke="#B88E3F" fill="#D9BE82">
-          <line x1="56" y1="10" x2="56" y2="70" stroke="#C87528" stroke-width="3" stroke-dasharray="6 4"/>
-          <path d="M46 86H66L62 72H50L46 86Z"/>
-          <line x1="94" y1="10" x2="94" y2="54" stroke="#C87528" stroke-width="3" stroke-dasharray="6 4"/>
-          <path d="M84 68H104L100 54H88L84 68Z"/>
-          <line x1="364" y1="10" x2="364" y2="70" stroke="#C87528" stroke-width="3" stroke-dasharray="6 4"/>
-          <path d="M354 86H374L370 72H358L354 86Z"/>
-          <line x1="326" y1="10" x2="326" y2="54" stroke="#C87528" stroke-width="3" stroke-dasharray="6 4"/>
-          <path d="M316 68H336L332 54H320L316 68Z"/>
-        </g>
-      </svg>
+    <!-- Top Garland & Bells Arch -->
+    <img src="./wedding.hero/garland-arch.png" alt="" class="decor decor-top-arch" />
 
+    <!-- Optional floral overlays (upload to wedding.hero/ when ready) -->
+    <img src="./wedding.hero/floral-left.png" alt="" class="decor decor-floral-left" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/floral-right.png" alt="" class="decor decor-floral-right" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/side-right.png" alt="" class="decor decor-side-right" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/side-left.png" alt="" class="decor decor-side-left" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/footer-florals.png" alt="" class="decor decor-footer" onerror="this.style.display='none'" />
+
+    <section class="section hero-section">
       <div class="save-tag">SAVE THE DATE</div>
       <h1 class="hero-names">
         <span>SAKSHI</span>
@@ -325,7 +343,7 @@
       dateISO: "2027-01-26",
       brideParents: ["Bride's Father Name", "Bride's Mother Name"],
       groomParents: ["Groom's Father Name", "Groom's Mother Name"],
-      heroArt:  "./wedding.hero/hands.png.png",
+      heroArt: "./wedding.hero/hands.png",
       photos: ["", "", ""],
       venue: "Wedding Venue",
       calendarStart: "20270126T180000",
