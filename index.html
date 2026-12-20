@@ -106,9 +106,7 @@
       position: relative;
     }
 
-    #hero-art-slot {
-      width: 100%;
-    }
+    #hero-art-slot { width: 100%; }
 
     .hero-hands-img {
       width: 100%;
@@ -130,6 +128,34 @@
       position: relative;
       z-index: 3;
       pointer-events: none;
+    }
+
+    /* Ceremony Info + Gold Corner Frame */
+    .ceremony-section {
+      padding-top: 28px;
+    }
+
+    .ceremony-frame-wrap {
+      position: relative;
+      padding: 26px 8px 10px;
+    }
+
+    .gold-frame-img {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% + 16px);
+      max-width: none;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .ceremony-content {
+      position: relative;
+      z-index: 2;
     }
 
     .section-title {
@@ -295,23 +321,33 @@
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-title">CEREMONY INFO</h2>
-      <div class="parents-grid">
-        <div class="parent-block"><strong>Mr. &amp; Mrs.</strong><span id="bride-father">Bride's Father</span><br /><span id="bride-mother">Bride's Mother</span></div>
-        <div class="parents-divider"></div>
-        <div class="parent-block"><strong>Mr. &amp; Mrs.</strong><span id="groom-father">Groom's Father</span><br /><span id="groom-mother">Groom's Mother</span></div>
+    <section class="section ceremony-section">
+      <div class="ceremony-frame-wrap">
+        <img
+          src="./wedding.hero/gold-frame-hd.png"
+          alt=""
+          class="gold-frame-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="ceremony-content">
+          <h2 class="section-title">CEREMONY INFO</h2>
+          <div class="parents-grid">
+            <div class="parent-block"><strong>Mr. &amp; Mrs.</strong><span id="bride-father">Bride's Father</span><br /><span id="bride-mother">Bride's Mother</span></div>
+            <div class="parents-divider"></div>
+            <div class="parent-block"><strong>Mr. &amp; Mrs.</strong><span id="groom-father">Groom's Father</span><br /><span id="groom-mother">Groom's Mother</span></div>
+          </div>
+          <p class="announce-line">WE JOYFULLY ANNOUNCE THE WEDDING OF OUR CHILDREN</p>
+          <div class="couple-display-name">Sakshi</div>
+          <div class="couple-role">BRIDE</div>
+          <span class="couple-amp-lg">&amp;</span>
+          <div class="couple-display-name">Bhairav Singh</div>
+          <div class="couple-role">GROOM</div>
+          <svg class="gold-flourish" viewBox="0 0 220 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 10H88M132 10H215" stroke="#D7BC82" stroke-width="1"/>
+            <circle cx="110" cy="10" r="3" fill="#C69A4B"/>
+          </svg>
+        </div>
       </div>
-      <p class="announce-line">WE JOYFULLY ANNOUNCE THE WEDDING OF OUR CHILDREN</p>
-      <div class="couple-display-name">Sakshi</div>
-      <div class="couple-role">BRIDE</div>
-      <span class="couple-amp-lg">&amp;</span>
-      <div class="couple-display-name">Bhairav Singh</div>
-      <div class="couple-role">GROOM</div>
-      <svg class="gold-flourish" viewBox="0 0 220 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 10H88M132 10H215" stroke="#D7BC82" stroke-width="1"/>
-        <circle cx="110" cy="10" r="3" fill="#C69A4B"/>
-      </svg>
     </section>
 
     <section class="section">
