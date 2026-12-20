@@ -61,7 +61,7 @@
 
     .decor-top-arch { top: 0; left: 0; width: 100%; display: block; }
 
-    /* Side botanical stems */
+    /* Side botanical stems anchored per section */
     .side-floral {
       position: absolute;
       pointer-events: none;
@@ -69,10 +69,31 @@
       height: auto;
       z-index: 4;
     }
-    .side-pink-spikes-right { top: 690px; right: -16px; width: 108px; }
-    .side-pink-blossoms-left { top: 840px; left: -16px; width: 100px; }
-    .side-yellow-sprigs-right { top: 1120px; right: -14px; width: 104px; }
-    .side-pink-ginger-left { top: 1260px; left: -16px; width: 108px; }
+
+    .stem-ceremony-right {
+      bottom: -26px;
+      right: -18px;
+      width: 108px;
+    }
+
+    .stem-gallery-left {
+      top: 52%;
+      transform: translateY(-50%);
+      left: -18px;
+      width: 96px;
+    }
+
+    .stem-date-right {
+      top: 118px;
+      right: -18px;
+      width: 102px;
+    }
+
+    .stem-guestbook-left {
+      top: 24px;
+      left: -18px;
+      width: 104px;
+    }
 
     .footer-flowers-img {
       position: absolute;
@@ -330,12 +351,6 @@
   <main class="invitation-shell">
     <img src="./wedding.hero/garland-arch.png.png" alt="" class="decor decor-top-arch" onerror="this.style.display='none'" />
 
-    <!-- Side Floral Stems -->
-    <img src="./wedding.hero/flower-pink-spikes-hd.png" alt="" class="side-floral side-pink-spikes-right" onerror="this.style.display='none'" />
-    <img src="./wedding.hero/flower-pink-blossoms-hd.png" alt="" class="side-floral side-pink-blossoms-left" onerror="this.style.display='none'" />
-    <img src="./wedding.hero/flower-yellow-sprigs-hd.png" alt="" class="side-floral side-yellow-sprigs-right" onerror="this.style.display='none'" />
-    <img src="./wedding.hero/flower-pink-ginger-hd.png" alt="" class="side-floral side-pink-ginger-left" onerror="this.style.display='none'" />
-
     <!-- Footer Florals -->
     <img src="./wedding.hero/footer-flowers-hd.png" alt="" class="footer-flowers-img" onerror="this.style.display='none'" />
 
@@ -387,9 +402,11 @@
           />
         </div>
       </div>
+      <img src="./wedding.hero/flower-pink-spikes-hd.png" alt="" class="side-floral stem-ceremony-right" onerror="this.style.display='none'" />
     </section>
 
     <section class="section">
+      <img src="./wedding.hero/flower-pink-blossoms-hd.png" alt="" class="side-floral stem-gallery-left" onerror="this.style.display='none'" />
       <h2 class="section-title">PHOTO GALLERY</h2>
       <div class="carousel-wrap">
         <button class="carousel-btn prev" id="prev-slide" aria-label="Previous photo">‹</button>
@@ -400,6 +417,7 @@
     </section>
 
     <section class="section">
+      <img src="./wedding.hero/flower-yellow-sprigs-hd.png" alt="" class="side-floral stem-date-right" onerror="this.style.display='none'" />
       <h2 class="section-title">SAVE THE DATE</h2>
       <div class="date-sub">THE RECEPTION WILL TAKE PLACE ON</div>
       <div class="date-dayname" id="day-name">TUESDAY</div>
@@ -431,6 +449,7 @@
     </section>
 
     <section class="section">
+      <img src="./wedding.hero/flower-pink-ginger-hd.png" alt="" class="side-floral stem-guestbook-left" onerror="this.style.display='none'" />
       <h2 class="section-title">GUESTBOOK</h2>
       <form class="guestbook-form" id="gb-form">
         <input class="gb-input" id="gb-name" type="text" placeholder="Write your name*" required />
