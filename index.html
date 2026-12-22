@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sakshi &amp; Bhairav Singh – Wedding Invitation</title>
+  <link rel="preload" as="image" href="./wedding.hero/garland-arch.webp" />
+  <link rel="preload" as="image" href="./wedding.hero/hands.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Italiana&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
@@ -390,13 +392,40 @@
     .section { padding-top: 30px; padding-bottom: 30px; }
     .hero-section { padding-top: 155px; padding-bottom: 0; }
     .cal-link { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; text-decoration: none; border: 1px solid var(--gold); border-radius: 99px; padding: 10px 22px; }
+
+    /* ---- Screen fit ---- */
+    img { max-width: 100%; height: auto; }
+    .gold-frame-img { width: 100%; max-width: 100%; }
+    .stem-ceremony-right { right: 0; bottom: -20px; width: clamp(64px, 20%, 100px); }
+    .hero-flowers-strip { margin-top: -6px; }
+    .float-controls { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+    /* Cover fills the whole screen, on short and tall phones */
+    .open-cover { padding: 0; }
+    .cover-card { height: 100vh; height: 100dvh; min-height: 460px; aspect-ratio: auto; max-width: 480px; border: 0; border-radius: 0; }
+    .cover-arch { opacity: 0.45; }
+    .cover-hands { bottom: 2%; }
+
+    /* Phones: invitation runs edge to edge */
+    @media (max-width: 500px) {
+      body { padding: 0; background: var(--cream); }
+      .invitation-shell { max-width: none; box-shadow: none; }
+    }
+
+    /* Short screens: tighten the cover so the button stays visible */
+    @media (max-height: 640px) {
+      .cover-heart { width: 46px; height: 46px; font-size: 22px; margin-bottom: 14px; }
+      .cover-content h2 { font-size: 1.9rem; }
+      .cover-rule { margin: 8px 0; }
+      .cover-text { margin-bottom: 12px; }
+    }
   </style>
 </head>
 <body>
   <div class="open-cover" id="open-cover">
     <div class="cover-card">
-      <img src="./wedding.hero/garland-arch.png.png" alt="" class="cover-arch" />
-      <img src="./wedding.hero/hands.png.png" alt="" class="cover-hands" />
+      <img src="./wedding.hero/garland-arch.webp" width="960" height="554" decoding="async" alt="" class="cover-arch" />
+      <img src="./wedding.hero/hands.webp" width="960" height="370" decoding="async" alt="" class="cover-hands" />
       <div class="cover-content">
         <div class="cover-heart" aria-hidden="true">&#9829;&#65038;</div>
         <h2>Sakshi<span>&amp;</span>Bhairav Singh</h2>
@@ -410,12 +439,12 @@
   <div class="float-controls">
     <button class="float-btn" id="music-btn" type="button" aria-label="Music" aria-pressed="false" title="Music on / off">♫</button>
   </div>
-  <audio id="bg-music" src="./wedding.hero/music.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="./wedding.hero/music.mp3" loop preload="none"></audio>
   <main class="invitation-shell">
-    <img src="./wedding.hero/garland-arch.png.png" alt="" class="decor decor-top-arch" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/garland-arch.webp" width="960" height="554" decoding="async" alt="" class="decor decor-top-arch" onerror="this.style.display='none'" />
 
     <!-- Footer Florals -->
-    <img src="./wedding.hero/footer-flowers-hd.png" alt="" class="footer-flowers-img" onerror="this.style.display='none'" />
+    <img src="./wedding.hero/footer-flowers.webp" loading="lazy" width="960" height="614" decoding="async" alt="" class="footer-flowers-img" onerror="this.style.display='none'" />
 
     <section class="section hero-section">
       <div class="save-tag">SAVE THE DATE</div>
@@ -428,7 +457,7 @@
       <div class="hero-artwork-stack">
         <div id="hero-art-slot"></div>
         <img
-          src="./wedding.hero/flowers-both-sides-hd.png"
+          src="./wedding.hero/flowers-both-sides.webp" width="960" height="235" decoding="async"
           alt=""
           class="hero-flowers-strip"
           onerror="this.style.display='none'"
@@ -439,7 +468,7 @@
     <section class="section ceremony-section">
       <div class="ceremony-frame-wrap">
         <img
-          src="./wedding.hero/gold-frame-hd.png"
+          src="./wedding.hero/gold-frame.webp" loading="lazy" width="960" height="449" decoding="async"
           alt=""
           class="gold-frame-img"
           onerror="this.style.display='none'"
@@ -458,18 +487,17 @@
           <div class="couple-display-name">Bhairav Singh</div>
           <div class="couple-role">GROOM</div>
           <img
-            src="./wedding.hero/gold-divider-hd.png"
+            src="./wedding.hero/gold-divider.webp" loading="lazy" width="520" height="53" decoding="async"
             alt=""
             class="gold-divider-img"
             onerror="this.style.display='none'"
           />
         </div>
       </div>
-      <img src="./wedding.hero/flower-pink-spikes-hd.png" alt="" class="side-floral stem-ceremony-right" onerror="this.style.display='none'" />
+      <img src="./wedding.hero/flower-pink-spikes.webp" loading="lazy" width="220" height="517" decoding="async" alt="" class="side-floral stem-ceremony-right" onerror="this.style.display='none'" />
     </section>
 
     <section class="section">
-      <img src="./wedding.hero/flower-pink-blossoms-hd.png" alt="" class="side-floral stem-gallery-left" onerror="this.style.display='none'" />
       <h2 class="section-title">PHOTO GALLERY</h2>
       <div class="carousel-wrap">
         <button class="carousel-btn prev" id="prev-slide" aria-label="Previous photo">‹</button>
@@ -480,7 +508,6 @@
     </section>
 
     <section class="section">
-      <img src="./wedding.hero/flower-yellow-sprigs-hd.png" alt="" class="side-floral stem-date-right" onerror="this.style.display='none'" />
       <h2 class="section-title">SAVE THE DATE</h2>
       <div class="date-sub">THE RECEPTION WILL TAKE PLACE ON</div>
       <div class="date-dayname" id="day-name">TUESDAY</div>
@@ -491,7 +518,7 @@
       </div>
       <div class="calendar-frame">
         <img
-          src="./wedding.hero/calendar-gold-frame-only-hd.png"
+          src="./wedding.hero/calendar-frame.webp" loading="lazy" width="720" height="493" decoding="async"
           alt=""
           class="calendar-frame-art"
           onerror="this.style.display='none'"
@@ -503,7 +530,7 @@
       </div>
       <button class="cal-link" id="add-cal-btn">Add to Calendar</button>
       <img
-        src="./wedding.hero/gold-divider-hd.png"
+        src="./wedding.hero/gold-divider.webp" loading="lazy" width="520" height="53" decoding="async"
         alt=""
         class="gold-divider-img"
         style="margin-top:34px;"
@@ -512,7 +539,6 @@
     </section>
 
     <section class="section">
-      <img src="./wedding.hero/flower-pink-ginger-hd.png" alt="" class="side-floral stem-guestbook-left" onerror="this.style.display='none'" />
       <h2 class="section-title">GUESTBOOK</h2>
       <form class="guestbook-form" id="gb-form">
         <input class="gb-input" id="gb-name" type="text" placeholder="Write your name*" required />
@@ -532,7 +558,7 @@
       dateISO: "2027-01-26",
       brideParents: ["Santosh Singh Thakur", "Rita Thakur"],
       groomParents: ["Dr. Sanjeev Kumar Raichurkar", "Archana Raichurkar"],
-      heroArt: "./wedding.hero/hands.png.png",
+      heroArt: "./wedding.hero/hands.webp",
       photos: ["", "", ""],
       venue: "Wedding Venue",
       calendarStart: "20270126T180000",
@@ -544,7 +570,7 @@
     document.getElementById("groom-father").textContent = WEDDING.groomParents[0];
     document.getElementById("groom-mother").textContent = WEDDING.groomParents[1];
     if (WEDDING.heroArt) {
-      document.getElementById("hero-art-slot").innerHTML = `<img src="${WEDDING.heroArt}" alt="${WEDDING.bride} and ${WEDDING.groom}" class="hero-hands-img" />`;
+      document.getElementById("hero-art-slot").innerHTML = `<img src="${WEDDING.heroArt}" alt="${WEDDING.bride} and ${WEDDING.groom}" class="hero-hands-img" width="960" height="370" />`;
     }
 
     const stage = document.getElementById("carousel-stage");
@@ -674,6 +700,9 @@
     const musicBtn = document.getElementById("music-btn");
     const cover = document.getElementById("open-cover");
     music.volume = 0.6;
+    window.addEventListener("load", () => {
+      if (music.paused) { music.preload = "auto"; music.load(); }
+    });
 
     let musicWanted = false;
     const playMusic = () => music.play().catch(() => {});
