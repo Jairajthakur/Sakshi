@@ -380,8 +380,6 @@
     .event-day { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.22em; margin-top: 6px; }
     .event-date { font-size: 3rem; font-weight: 600; line-height: 1.1; }
     .event-month { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.16em; }
-    .cal-cell.function-day { font-weight: 700; color: var(--maroon); }
-    .cal-cell.function-day::before { content: ''; position: absolute; width: 24px; height: 24px; border: 1.5px solid var(--gold); border-radius: 50%; }
     /* Tidy-up: less clutter and tighter spacing */
     .stem-gallery-left, .stem-date-right, .stem-guestbook-left { display: none; }
     .hero-flowers-strip { margin-top: -64px; }
@@ -653,7 +651,7 @@
     for (let i = 0; i < mondayOffset; i++) calGrid.appendChild(document.createElement("div"));
     for (let d = 1; d <= daysInMonth; d++) {
       const cell = document.createElement("div");
-      cell.className = d === dy ? "cal-cell wedding-day" : (d === 24 || d === 25) ? "cal-cell function-day" : "cal-cell";
+      cell.className = d === dy ? "cal-cell wedding-day" : "cal-cell";
       cell.innerHTML = `<span>${d}</span>`;
       calGrid.appendChild(cell);
     }
