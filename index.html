@@ -346,7 +346,7 @@
 
     .footer-note { position: relative; z-index: 3; padding: 24px 24px 160px; text-align: center; font-size: 0.88rem; color: var(--text); font-style: italic; }
 
-    /* Opening cover + floating music / scroll buttons */
+    /* Opening cover + floating music button */
     .open-cover { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: var(--cream); transition: opacity 0.7s ease, visibility 0.7s; }
     .open-cover.hidden { opacity: 0; visibility: hidden; }
     .open-cover p { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.22em; color: var(--text); }
@@ -366,7 +366,6 @@
   </div>
   <div class="float-controls">
     <button class="float-btn" id="music-btn" type="button" aria-label="Music" aria-pressed="false" title="Music on / off">♫</button>
-    <button class="float-btn" id="scroll-btn" type="button" aria-label="Auto scroll" aria-pressed="false" title="Auto scroll on / off">⇣</button>
   </div>
   <audio id="bg-music" src="./wedding.hero/music.mp3" loop preload="auto"></audio>
   <main class="invitation-shell">
@@ -489,7 +488,7 @@
       groom: "Bhairav Singh",
       dateISO: "2027-01-26",
       brideParents: ["Santosh Singh Thakur", "Rita Thakur"],
-groomParents: ["Dr. Sanjeev Kumar Raichurkar", "Archana Raichurkar"],
+      groomParents: ["Dr. Sanjeev Kumar Raichurkar", "Archana Raichurkar"],
       heroArt: "./wedding.hero/hands.png.png",
       photos: ["", "", ""],
       venue: "Wedding Venue",
@@ -628,7 +627,6 @@ groomParents: ["Dr. Sanjeev Kumar Raichurkar", "Archana Raichurkar"],
 
     const music = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
-    const scrollBtn = document.getElementById("scroll-btn");
     const cover = document.getElementById("open-cover");
     music.volume = 0.6;
 
@@ -652,7 +650,6 @@ groomParents: ["Dr. Sanjeev Kumar Raichurkar", "Archana Raichurkar"],
       autoScroll = on;
       pausedUntil = 0;
       pos = window.scrollY;
-      scrollBtn.setAttribute("aria-pressed", String(on));
     }
 
     function step(now) {
@@ -680,11 +677,6 @@ groomParents: ["Dr. Sanjeev Kumar Raichurkar", "Archana Raichurkar"],
     ["wheel", "touchstart", "touchmove", "touchend", "pointerdown", "keydown"].forEach(type =>
       window.addEventListener(type, holdScroll, { passive: true })
     );
-
-    scrollBtn.addEventListener("click", () => {
-      if (!autoScroll && window.scrollY >= maxScroll() - 2) window.scrollTo(0, 0);
-      setAutoScroll(!autoScroll);
-    });
 
     // Browsers only allow sound after a tap, so music starts from this button
     history.scrollRestoration = "manual";
