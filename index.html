@@ -345,9 +345,30 @@
     .gb-entry p { font-size: 0.94rem; color: var(--text); margin-top: 2px; }
 
     .footer-note { position: relative; z-index: 3; padding: 24px 24px 160px; text-align: center; font-size: 0.88rem; color: var(--text); font-style: italic; }
+
+    /* Opening cover + floating music / scroll buttons */
+    .open-cover { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: var(--cream); transition: opacity 0.7s ease, visibility 0.7s; }
+    .open-cover.hidden { opacity: 0; visibility: hidden; }
+    .open-cover p { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.22em; color: var(--text); }
+    .open-cover h2 { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 2.6rem; color: var(--maroon); line-height: 1.2; }
+    .open-btn { background: var(--maroon); color: #fff; border: 1px solid var(--gold); border-radius: 99px; padding: 12px 28px; font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.14em; cursor: pointer; }
+
+    .float-controls { position: fixed; right: 14px; bottom: 14px; z-index: 90; display: flex; flex-direction: column; gap: 10px; }
+    .float-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); background: var(--maroon); color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(45, 8, 8, 0.35); }
+    .float-btn[aria-pressed="false"] { background: var(--cream); color: var(--maroon); }
   </style>
 </head>
 <body>
+  <div class="open-cover" id="open-cover">
+    <p>WEDDING INVITATION</p>
+    <h2>Sakshi &amp; Bhairav Singh</h2>
+    <button class="open-btn" id="open-btn" type="button">OPEN INVITATION</button>
+  </div>
+  <div class="float-controls">
+    <button class="float-btn" id="music-btn" type="button" aria-label="Music" aria-pressed="false" title="Music on / off">♫</button>
+    <button class="float-btn" id="scroll-btn" type="button" aria-label="Auto scroll" aria-pressed="false" title="Auto scroll on / off">⇣</button>
+  </div>
+  <audio id="bg-music" src="./wedding.hero/music.mp3" loop preload="auto"></audio>
   <main class="invitation-shell">
     <img src="./wedding.hero/garland-arch.png.png" alt="" class="decor decor-top-arch" onerror="this.style.display='none'" />
 
@@ -600,6 +621,83 @@
       renderWishes();
     });
     renderWishes();
+
+    // ----- Music and auto scroll -----
+    const SCROLL_SPEED = 40;     // pixels per second: raise to scroll faster
+    const RESUME_AFTER = 4000;   // ms of no touching before scrolling continues
+
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    const scrollBtn = document.getElementById("scroll-btn");
+    const cover = document.getElementById("open-cover");
+    music.volume = 0.6;
+
+    let musicWanted = false;
+    const playMusic = () => music.play().catch(() => {});
+    music.addEventListener("play", () => musicBtn.setAttribute("aria-pressed", "true"));
+    music.addEventListener("pause", () => musicBtn.setAttribute("aria-pressed", "false"));
+    musicBtn.addEventListener("click", () => {
+      musicWanted = music.paused;
+      musicWanted ? playMusic() : music.pause();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) music.pause();
+      else if (musicWanted) playMusic();
+    });
+
+    let autoScroll = false, pausedUntil = 0, pos = 0, lastTime = null;
+    const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+
+    function setAutoScroll(on) {
+      autoScroll = on;
+      pausedUntil = 0;
+      pos = window.scrollY;
+      scrollBtn.setAttribute("aria-pressed", String(on));
+    }
+
+    function step(now) {
+      const dt = lastTime === null ? 0 : Math.min(now - lastTime, 50);
+      lastTime = now;
+      if (autoScroll) {
+        const typing = document.activeElement && document.activeElement.matches("input, textarea");
+        if (typing || now < pausedUntil) {
+          pos = window.scrollY;
+        } else {
+          pos = Math.min(pos + SCROLL_SPEED * dt / 1000, maxScroll());
+          window.scrollTo(0, pos);
+          if (pos >= maxScroll()) setAutoScroll(false);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+
+    // Let the guest take over: pause while they interact, then carry on
+    const holdScroll = (e) => {
+      if (e.target.closest && e.target.closest(".float-controls, .open-cover")) return;
+      pausedUntil = performance.now() + RESUME_AFTER;
+    };
+    ["wheel", "touchstart", "touchmove", "touchend", "pointerdown", "keydown"].forEach(type =>
+      window.addEventListener(type, holdScroll, { passive: true })
+    );
+
+    scrollBtn.addEventListener("click", () => {
+      if (!autoScroll && window.scrollY >= maxScroll() - 2) window.scrollTo(0, 0);
+      setAutoScroll(!autoScroll);
+    });
+
+    // Browsers only allow sound after a tap, so music starts from this button
+    history.scrollRestoration = "manual";
+    document.body.style.overflow = "hidden";
+    document.getElementById("open-btn").addEventListener("click", () => {
+      cover.classList.add("hidden");
+      document.body.style.overflow = "";
+      window.scrollTo(0, 0);
+      musicWanted = true;
+      playMusic();
+      setAutoScroll(true);
+      pausedUntil = performance.now() + 2000;
+    });
   </script>
 </body>
 </html>
